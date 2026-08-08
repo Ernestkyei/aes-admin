@@ -23,7 +23,7 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
-            <Route path="users" element={<div>Users Page</div>} />
+            <Route path="users" element={<div>Applicants Page</div>} />
             <Route path="applications" element={<div>Applications Page</div>} />
             <Route path="payments" element={<div>Payments Page</div>} />
             <Route path="reports" element={<div>Reports Page</div>} />
