@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, FileText, CreditCard, BarChart3, ArrowUp, ArrowDown } from 'lucide-react';
+import { Users, FileText, CreditCard, BarChart3 } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -58,37 +58,29 @@ const AdminDashboard = () => {
     { name: 'Under Review', value: 25 },
   ];
 
-  // Stats data
+  // Stats data - removed 'change' property
   const stats = [
     {
       title: "Total Users",
       value: "1,234",
-      change: "+12%",
-      trend: "up",
       icon: Users,
       color: "blue"
     },
     {
       title: "Applications",
       value: "56",
-      change: "+8%",
-      trend: "up",
       icon: FileText,
       color: "green"
     },
     {
       title: "Pending Payments",
       value: "12",
-      change: "-3%",
-      trend: "down",
       icon: CreditCard,
       color: "yellow"
     },
     {
       title: "Revenue",
       value: "₵24,500",
-      change: "+15%",
-      trend: "up",
       icon: BarChart3,
       color: "purple"
     }
@@ -159,8 +151,6 @@ const AdminDashboard = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {stats.map((stat, index) => {
           const Icon = stat.icon;
-          const isUp = stat.trend === 'up';
-          const trendColor = isUp ? "text-green-600" : "text-red-600";
           
           return (
             <Card key={index} className="shadow-sm hover:shadow-md transition-shadow">
@@ -169,10 +159,6 @@ const AdminDashboard = () => {
                   <div>
                     <p className="text-sm text-gray-500 font-medium">{stat.title}</p>
                     <p className="text-2xl font-bold text-gray-900 mt-1">{stat.value}</p>
-                    <div className={`flex items-center gap-1 mt-2 text-xs font-medium ${trendColor}`}>
-                      {isUp ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
-                      {stat.change}
-                    </div>
                   </div>
                   <div className={`h-12 w-12 rounded-lg flex items-center justify-center ${colorClasses[stat.color as keyof typeof colorClasses]}`}>
                     <Icon className="h-6 w-6" />
