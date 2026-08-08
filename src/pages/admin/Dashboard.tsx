@@ -148,7 +148,7 @@ const AdminDashboard = () => {
       {/* Welcome Section */}
       <div className="mb-8">
         <h2 className="text-2xl font-bold text-gray-900">
-          Welcome back, {user?.firstName || 'Admin'}! 👋
+          Welcome back, {user?.firstName || 'Admin'}! 
         </h2>
         <p className="text-gray-600 mt-1">
           Here's what's happening with your applications today.
