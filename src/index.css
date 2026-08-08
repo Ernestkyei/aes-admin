@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #6b6375;
+  --border: #e4e7eb;
+  --input: #e4e7eb;
+  --ring: #1f3a5f;
+  --radius: 0.625rem;
+}
+
+.dark {
+  --bg: #16171d;
+  --text: #9ca3af;
+  --border: #2e303a;
+  --input: #2e303a;
+  --ring: #1f3a5f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
