@@ -90,11 +90,11 @@ export function AppSidebar() {
       {/* Header */}
       <SidebarHeader className="border-b px-4 py-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1F3A5F] text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1F3A5F] text-white">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-gray-900">Admission Registry</h2>
+            <h2 className="text-base font-semibold text-gray-900">Admission Registry</h2>
             <p className="text-xs text-gray-500">Admin Panel</p>
           </div>
         </div>
@@ -104,7 +104,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu className="space-y-1.5">
               {navItems.map((item) => {
                 const isActive = location.pathname === item.href || 
                   location.pathname.startsWith(item.href + '/');
@@ -113,16 +113,29 @@ export function AppSidebar() {
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton 
                       isActive={isActive}
-                      className="hover:bg-gray-100 transition-colors"
+                      className={`hover:bg-gray-100 transition-all duration-200 px-4 py-3 rounded-lg mx-2 ${
+                        isActive 
+                          ? 'bg-[#1F3A5F]/10 text-[#1F3A5F] font-semibold' 
+                          : 'hover:scale-[1.02]'
+                      }`}
                     >
                       <Link 
                         to={item.href} 
-                        className="flex items-center gap-3 w-full"
+                        className="flex items-center gap-3.5 w-full"
                       >
-                        <item.icon className={`h-4 w-4 ${isActive ? 'text-[#1F3A5F]' : 'text-gray-500'}`} />
-                        <span className={isActive ? 'text-[#1F3A5F] font-medium' : 'text-gray-700'}>
+                        <item.icon 
+                          className={`h-5 w-5 transition-colors ${
+                            isActive ? 'text-[#1F3A5F]' : 'text-gray-500 group-hover:text-[#1F3A5F]'
+                          }`} 
+                        />
+                        <span className={`text-base transition-colors ${
+                          isActive ? 'text-[#1F3A5F] font-semibold' : 'text-gray-700 group-hover:text-[#1F3A5F]'
+                        }`}>
                           {item.title}
                         </span>
+                        {isActive && (
+                          <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#1F3A5F]" />
+                        )}
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -139,11 +152,11 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton 
               onClick={handleLogout}
-              className="w-full hover:bg-red-50 transition-colors group"
+              className="w-full hover:bg-red-50 transition-all duration-200 group px-4 py-3 rounded-lg mx-2 hover:scale-[1.02]"
             >
-              <div className="flex items-center gap-3 w-full text-red-600 hover:text-red-700">
-                <LogOut className="h-4 w-4 transition-transform group-hover:scale-110" />
-                <span className="font-medium">Logout</span>
+              <div className="flex items-center gap-3.5 w-full text-red-600 hover:text-red-700">
+                <LogOut className="h-5 w-5 transition-transform group-hover:scale-110" />
+                <span className="font-medium text-base">Logout</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
