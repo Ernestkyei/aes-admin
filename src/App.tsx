@@ -4,6 +4,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Login from "@/pages/auth/Login";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import Dashboard from "@/pages/admin/Dashboard";
+import Applicant from "@/pages/admin/applicants";
+import Applications from "@/pages/admin/Applications";
+import Payments from "@/pages/admin/Payments";
+import Reports from "@/pages/admin/Reports";
+import Settings from "@/pages/admin/Settings";
+import Notifications from "@/pages/admin/Notifications";
+import Help from "@/pages/admin/Help";
 
 function App() {
   return (
@@ -23,11 +30,13 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
-            <Route path="users" element={<div>Applicants Page</div>} />
-            <Route path="applications" element={<div>Applications Page</div>} />
-            <Route path="payments" element={<div>Payments Page</div>} />
-            <Route path="reports" element={<div>Reports Page</div>} />
-            <Route path="settings" element={<div>Settings Page</div>} />
+            <Route path="applicants" element={<Applicant />} />
+            <Route path="applications" element={<Applications />} />
+            <Route path="payments" element={<Payments />} />
+            <Route path="reports" element={<Reports />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="notifications" element={<Notifications />} />
+            <Route path="help" element={<Help />} />
           </Route>
           
           <Route path="*" element={<Navigate to="/login" replace />} />

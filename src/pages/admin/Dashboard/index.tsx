@@ -9,8 +9,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { BarChart, PieChart } from '@/components/charts';
-import authService from '../../services/authService.js';
-import type { User } from '../../types/auth.js';
+import authService from '@/services/authService';
+import type { User } from '@/types/auth';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();

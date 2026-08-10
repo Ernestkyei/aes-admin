@@ -34,7 +34,7 @@ const navItems = [
   },
   {
     title: "Applicants",
-    href: "/admin/users",
+    href: "/admin/applicants",
     icon: Users,
   },
   {
