@@ -8,7 +8,6 @@ import Applicant from "@/pages/admin/applicants";
 import ApplicationDetail from "@/pages/admin/applicants/ApplicationDetail";
 import Payments from "@/pages/admin/Payments";
 import Reports from "@/pages/admin/Reports";
-import Applications from "./pages/admin/Applications";
 import Settings from "@/pages/admin/Settings";
 import Notifications from "@/pages/admin/Notifications";
 import Help from "@/pages/admin/Help";
@@ -33,7 +32,6 @@ function App() {
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="applicants" element={<Applicant />} />
             <Route path="applicants/:id" element={<ApplicationDetail />} />
-            <Route path="applications" element={<Applications />} />
             <Route path="payments" element={<Payments />} />
             <Route path="reports" element={<Reports />} />
             <Route path="settings" element={<Settings />} />

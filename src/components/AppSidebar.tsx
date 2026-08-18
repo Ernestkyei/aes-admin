@@ -16,7 +16,6 @@ import {
 import {
   LayoutDashboard,
   Users,
-  FileText,
   CreditCard,
   Settings,
   LogOut,
@@ -48,7 +47,6 @@ const APP_SUBTITLE = 'Admin Panel';
 const NAV_ITEMS: readonly NavItem[] = [
   { title: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
   { title: 'Applicants', href: '/admin/applicants', icon: Users },
-  { title: 'Applications', href: '/admin/applications', icon: FileText },
   { title: 'Payments', href: '/admin/payments', icon: CreditCard },
   { title: 'Reports', href: '/admin/reports', icon: BarChart3 },
   { title: 'Notifications', href: '/admin/notifications', icon: Bell },
