@@ -1,4 +1,5 @@
 // src/pages/admin/applicants/ApplicationDetail.tsx
+
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
@@ -17,6 +18,17 @@ import {
   AlertCircle,
   Plus,
   GraduationCap,
+  Calendar,
+  MapPin,
+  Phone,
+  Globe,
+  Building,
+  BookOpen,
+  Award,
+  History,
+  UserCircle,
+  Briefcase,
+  School,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -78,16 +90,16 @@ interface Application {
 // STATUS META
 // ============================================================
 
-const STATUS_META: Record<string, { label: string; icon: any; color: string; bg: string }> = {
-  DRAFT: { label: 'Draft', icon: Clock, color: 'text-gray-700', bg: 'bg-gray-50 border-gray-200' },
-  SUBMITTED: { label: 'Submitted', icon: Clock, color: 'text-blue-700', bg: 'bg-blue-50 border-blue-200' },
-  UNDER_REVIEW: { label: 'Under Review', icon: Eye, color: 'text-indigo-700', bg: 'bg-indigo-50 border-indigo-200' },
-  NEEDS_INFO: { label: 'Needs Info', icon: AlertCircle, color: 'text-amber-700', bg: 'bg-amber-50 border-amber-200' },
-  OFFERED: { label: 'Admitted', icon: CheckCircle2, color: 'text-green-700', bg: 'bg-green-50 border-green-200' },
-  REJECTED: { label: 'Rejected', icon: XCircle, color: 'text-red-700', bg: 'bg-red-50 border-red-200' },
-  WAITLISTED: { label: 'Waitlisted', icon: Clock, color: 'text-purple-700', bg: 'bg-purple-50 border-purple-200' },
-  ENROLLED: { label: 'Enrolled', icon: CheckCircle2, color: 'text-emerald-700', bg: 'bg-emerald-50 border-emerald-200' },
-  WITHDRAWN: { label: 'Withdrawn', icon: XCircle, color: 'text-gray-700', bg: 'bg-gray-50 border-gray-200' },
+const STATUS_META: Record<string, { label: string; icon: any; color: string; bg: string; border: string }> = {
+  DRAFT: { label: 'Draft', icon: Clock, color: 'text-gray-700', bg: 'bg-gray-100', border: 'border-gray-300' },
+  SUBMITTED: { label: 'Submitted', icon: Send, color: 'text-blue-700', bg: 'bg-blue-100', border: 'border-blue-300' },
+  UNDER_REVIEW: { label: 'Under Review', icon: Eye, color: 'text-indigo-700', bg: 'bg-indigo-100', border: 'border-indigo-300' },
+  NEEDS_INFO: { label: 'Needs Info', icon: AlertCircle, color: 'text-amber-700', bg: 'bg-amber-100', border: 'border-amber-300' },
+  OFFERED: { label: 'Admitted', icon: Award, color: 'text-green-700', bg: 'bg-green-100', border: 'border-green-300' },
+  REJECTED: { label: 'Rejected', icon: XCircle, color: 'text-red-700', bg: 'bg-red-100', border: 'border-red-300' },
+  WAITLISTED: { label: 'Waitlisted', icon: Clock, color: 'text-purple-700', bg: 'bg-purple-100', border: 'border-purple-300' },
+  ENROLLED: { label: 'Enrolled', icon: CheckCircle2, color: 'text-emerald-700', bg: 'bg-emerald-100', border: 'border-emerald-300' },
+  WITHDRAWN: { label: 'Withdrawn', icon: XCircle, color: 'text-gray-700', bg: 'bg-gray-100', border: 'border-gray-300' },
 };
 
 const STATUS_OPTIONS = [
@@ -108,24 +120,31 @@ const STATUS_OPTIONS = [
 
 interface StatusBadgeProps {
   status: Application['status'];
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
 }
 
 function StatusBadge({ status, size = 'md' }: StatusBadgeProps) {
   const meta = STATUS_META[status] || STATUS_META.DRAFT;
   const Icon = meta.icon;
-  const sizeClasses = size === 'sm' ? 'text-xs px-2 py-0.5' : 'text-sm px-3 py-1';
+  const sizeClasses = {
+    sm: 'text-xs px-2.5 py-0.5 gap-1',
+    md: 'text-sm px-3 py-1 gap-1.5',
+    lg: 'text-base px-4 py-1.5 gap-2',
+  };
   
   return (
-    <Badge variant="outline" className={`gap-1.5 font-normal ${meta.bg} ${meta.color} ${sizeClasses}`}>
-      <Icon className={size === 'sm' ? 'h-3 w-3' : 'h-4 w-4'} />
+    <Badge 
+      variant="outline" 
+      className={`font-medium ${meta.bg} ${meta.color} ${meta.border} ${sizeClasses[size]} transition-all hover:scale-105`}
+    >
+      <Icon className={size === 'sm' ? 'h-3 w-3' : size === 'lg' ? 'h-5 w-5' : 'h-4 w-4'} />
       {meta.label}
     </Badge>
   );
 }
 
 // ============================================================
-// MAIN COMPONENT - NO AUTH CHECK
+// MAIN COMPONENT
 // ============================================================
 
 const ApplicationDetail = () => {
@@ -381,10 +400,10 @@ const ApplicationDetail = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center">
+      <div className="flex min-h-[500px] items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-gray-200 border-t-blue-600"></div>
-          <p className="mt-4 text-sm text-gray-500">Loading application details...</p>
+          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600"></div>
+          <p className="mt-4 text-sm text-gray-500 font-medium">Loading application details...</p>
         </div>
       </div>
     );
@@ -392,75 +411,93 @@ const ApplicationDetail = () => {
 
   if (!application) {
     return (
-      <div className="p-6 text-center">
-        <p className="text-gray-500">Application not found</p>
-        <Button onClick={() => navigate('/admin/applicants')} className="mt-4">
-          Go Back
+      <div className="flex flex-col items-center justify-center min-h-[400px] p-6 text-center">
+        <XCircle className="h-16 w-16 text-gray-300 mb-4" />
+        <h2 className="text-2xl font-semibold text-gray-700">Application Not Found</h2>
+        <p className="text-gray-500 mt-2">The application you're looking for doesn't exist.</p>
+        <Button onClick={() => navigate('/admin/applicants')} className="mt-6">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Applicants
         </Button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      {/* HEADER */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => navigate('/admin/applicants')}
-            className="border-gray-200"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">
-              {application.firstName} {application.lastName}
-            </h1>
-            <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
-              <span>{application.ref}</span>
-              <span>•</span>
-              <span>{application.programChoice}</span>
-              <span>•</span>
-              <StatusBadge status={application.status} size="sm" />
+    <div className="space-y-6 pb-8">
+      {/* HEADER - Professional Card */}
+      <Card className="border-0 shadow-sm bg-gradient-to-r from-blue-50 to-indigo-50">
+        <CardContent className="p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => navigate('/admin/applicants')}
+                className="h-10 w-10 rounded-full hover:bg-white/80 transition-all"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+              <div>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <h1 className="text-2xl font-bold text-gray-900">
+                    {application.firstName} {application.lastName}
+                  </h1>
+                  <StatusBadge status={application.status} size="lg" />
+                </div>
+                <div className="flex flex-wrap items-center gap-3 mt-1.5 text-sm text-gray-500">
+                  <span className="font-mono bg-white/80 px-2 py-0.5 rounded border border-gray-200/50">
+                    {application.ref}
+                  </span>
+                  <span>•</span>
+                  <span>{application.programChoice}</span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5" />
+                    {application.submittedAt ? new Date(application.submittedAt).toLocaleDateString() : 'Not submitted'}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                onClick={() => setStatusDialogOpen(true)}
+                variant="outline"
+                className="border-gray-300 hover:bg-white/80 transition-all"
+              >
+                <Clock className="mr-2 h-4 w-4" />
+                Change Status
+              </Button>
+              <Button
+                onClick={() => navigate('/admin/applicants')}
+                variant="ghost"
+                className="hover:bg-white/80 transition-all"
+              >
+                Back to List
+              </Button>
             </div>
           </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            onClick={() => setStatusDialogOpen(true)}
-            variant="outline"
-            className="border-gray-200"
-          >
-            Change Status
-          </Button>
-          <Button
-            onClick={() => navigate('/admin/applicants')}
-            variant="outline"
-            className="border-gray-200"
-          >
-            Back to List
-          </Button>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 gap-6">
         {/* ADMISSION LETTER SECTION */}
         {application.status === 'OFFERED' && (
-          <Card className="border-green-200 bg-green-50/30">
+          <Card className="border-l-4 border-l-green-500 shadow-sm hover:shadow-md transition-shadow">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-green-700">
-                <FileText className="h-5 w-5" />
+                <div className="p-2 bg-green-100 rounded-lg">
+                  <FileText className="h-5 w-5 text-green-600" />
+                </div>
                 Admission Letter
               </CardTitle>
             </CardHeader>
             <CardContent>
               {application.admissionLetterUrl ? (
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   <Button
                     onClick={handleDownloadLetter}
-                    className="bg-green-600 hover:bg-green-700 text-white"
+                    className="bg-green-600 hover:bg-green-700 text-white shadow-sm hover:shadow transition-all"
                   >
                     <Download className="mr-2 h-4 w-4" />
                     Download PDF
@@ -468,7 +505,7 @@ const ApplicationDetail = () => {
                   <Button
                     onClick={handlePreviewLetter}
                     variant="outline"
-                    className="border-green-300 text-green-700 hover:bg-green-100"
+                    className="border-green-300 text-green-700 hover:bg-green-50 transition-all"
                   >
                     <Eye className="mr-2 h-4 w-4" />
                     Preview
@@ -476,7 +513,7 @@ const ApplicationDetail = () => {
                   <Button
                     onClick={handlePrintLetter}
                     variant="outline"
-                    className="border-green-300 text-green-700 hover:bg-green-100"
+                    className="border-green-300 text-green-700 hover:bg-green-50 transition-all"
                   >
                     <Printer className="mr-2 h-4 w-4" />
                     Print
@@ -484,16 +521,16 @@ const ApplicationDetail = () => {
                   <Button
                     onClick={handleSendLetter}
                     variant="outline"
-                    className="border-blue-300 text-blue-700 hover:bg-blue-100"
+                    className="border-blue-300 text-blue-700 hover:bg-blue-50 transition-all"
                   >
                     <Send className="mr-2 h-4 w-4" />
-                    Send to Applicant
+                    Send
                   </Button>
                   <Button
                     onClick={handleGenerateLetter}
                     variant="ghost"
                     disabled={actionLoading}
-                    className="text-gray-500 hover:bg-gray-100"
+                    className="text-gray-500 hover:bg-gray-100 transition-all"
                   >
                     {actionLoading ? (
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -507,7 +544,7 @@ const ApplicationDetail = () => {
                 <Button
                   onClick={handleGenerateLetter}
                   disabled={actionLoading}
-                  className="bg-green-600 hover:bg-green-700 text-white"
+                  className="bg-green-600 hover:bg-green-700 text-white shadow-sm hover:shadow transition-all"
                 >
                   {actionLoading ? (
                     <>
@@ -529,137 +566,196 @@ const ApplicationDetail = () => {
         {/* APPLICATION INFO GRID */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Personal Information */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <User className="h-5 w-5 text-gray-500" />
+          <Card className="shadow-sm hover:shadow-md transition-shadow">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-gray-700">
+                <div className="p-2 bg-blue-100 rounded-lg">
+                  <User className="h-5 w-5 text-blue-600" />
+                </div>
                 Personal Information
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div>
-                <p className="text-sm font-medium text-gray-500">Full Name</p>
-                <p className="text-gray-900">{application.firstName} {application.lastName}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <UserCircle className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Date of Birth</p>
-                  <p className="text-gray-900">
-                    {application.dateOfBirth ? new Date(application.dateOfBirth).toLocaleDateString() : 'N/A'}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-500">Gender</p>
-                  <p className="text-gray-900">{application.gender || 'N/A'}</p>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Full Name</p>
+                  <p className="text-gray-900 font-medium">{application.firstName} {application.lastName}</p>
                 </div>
               </div>
-              <div>
-                <p className="text-sm font-medium text-gray-500">Nationality</p>
-                <p className="text-gray-900">{application.nationality || 'N/A'}</p>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Calendar className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Date of Birth</p>
+                    <p className="text-gray-900">
+                      {application.dateOfBirth ? new Date(application.dateOfBirth).toLocaleDateString() : 'N/A'}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                  <User className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Gender</p>
+                    <p className="text-gray-900">{application.gender || 'N/A'}</p>
+                  </div>
+                </div>
               </div>
-              <div>
-                <p className="text-sm font-medium text-gray-500">Address</p>
-                <p className="text-gray-900">{application.address || 'N/A'}</p>
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <Globe className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Nationality</p>
+                  <p className="text-gray-900">{application.nationality || 'N/A'}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <MapPin className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Address</p>
+                  <p className="text-gray-900">{application.address || 'N/A'}</p>
+                </div>
               </div>
             </CardContent>
           </Card>
 
           {/* Contact Information */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Mail className="h-5 w-5 text-gray-500" />
+          <Card className="shadow-sm hover:shadow-md transition-shadow">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-gray-700">
+                <div className="p-2 bg-purple-100 rounded-lg">
+                  <Mail className="h-5 w-5 text-purple-600" />
+                </div>
                 Contact Information
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div>
-                <p className="text-sm font-medium text-gray-500">Email</p>
-                <p className="text-gray-900">{application.email || 'N/A'}</p>
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <Mail className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Email</p>
+                  <p className="text-gray-900">{application.email || 'N/A'}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm font-medium text-gray-500">Phone</p>
-                <p className="text-gray-900">{application.phoneNumber || 'N/A'}</p>
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <Phone className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</p>
+                  <p className="text-gray-900">{application.phoneNumber || 'N/A'}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm font-medium text-gray-500">City</p>
-                <p className="text-gray-900">{application.city || 'N/A'}</p>
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <Building className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">City</p>
+                  <p className="text-gray-900">{application.city || 'N/A'}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm font-medium text-gray-500">Country</p>
-                <p className="text-gray-900">{application.country || 'N/A'}</p>
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <Globe className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Country</p>
+                  <p className="text-gray-900">{application.country || 'N/A'}</p>
+                </div>
               </div>
             </CardContent>
           </Card>
 
           {/* Program Information */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-gray-500" />
+          <Card className="shadow-sm hover:shadow-md transition-shadow">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-gray-700">
+                <div className="p-2 bg-amber-100 rounded-lg">
+                  <FileText className="h-5 w-5 text-amber-600" />
+                </div>
                 Program Information
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div>
-                <p className="text-sm font-medium text-gray-500">Program</p>
-                <p className="text-gray-900 font-medium">{application.programChoice}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <BookOpen className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Program Type</p>
-                  <p className="text-gray-900">{application.programType || 'N/A'}</p>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-500">Academic Year</p>
-                  <p className="text-gray-900">{application.academicYear || 'N/A'}</p>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Program</p>
+                  <p className="text-gray-900 font-medium">{application.programChoice}</p>
                 </div>
               </div>
-              <div>
-                <p className="text-sm font-medium text-gray-500">Submitted</p>
-                <p className="text-gray-900">
-                  {application.submittedAt ? new Date(application.submittedAt).toLocaleDateString() : 'Not submitted'}
-                </p>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Briefcase className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Program Type</p>
+                    <p className="text-gray-900">{application.programType || 'N/A'}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Calendar className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Academic Year</p>
+                    <p className="text-gray-900">{application.academicYear || 'N/A'}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <Clock className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Submitted</p>
+                  <p className="text-gray-900">
+                    {application.submittedAt ? new Date(application.submittedAt).toLocaleDateString() : 'Not submitted'}
+                  </p>
+                </div>
               </div>
               {application.decisionDate && (
-                <div>
-                  <p className="text-sm font-medium text-gray-500">Decision Date</p>
-                  <p className="text-gray-900">{new Date(application.decisionDate).toLocaleDateString()}</p>
+                <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Award className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Decision Date</p>
+                    <p className="text-gray-900">{new Date(application.decisionDate).toLocaleDateString()}</p>
+                  </div>
                 </div>
               )}
             </CardContent>
           </Card>
 
           {/* Education Information */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <GraduationCap className="h-5 w-5 text-gray-500" />
+          <Card className="shadow-sm hover:shadow-md transition-shadow">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-gray-700">
+                <div className="p-2 bg-emerald-100 rounded-lg">
+                  <GraduationCap className="h-5 w-5 text-emerald-600" />
+                </div>
                 Education Information
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div>
-                <p className="text-sm font-medium text-gray-500">High School</p>
-                <p className="text-gray-900">{application.educationRecord?.highSchool || 'N/A'}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <School className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Graduation Year</p>
-                  <p className="text-gray-900">{application.educationRecord?.graduationYear || 'N/A'}</p>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-500">WASSCE Aggregate</p>
-                  <p className="text-gray-900">{application.educationRecord?.wassceAggregate || 'N/A'}</p>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">High School</p>
+                  <p className="text-gray-900">{application.educationRecord?.highSchool || 'N/A'}</p>
                 </div>
               </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Calendar className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Graduation Year</p>
+                    <p className="text-gray-900">{application.educationRecord?.graduationYear || 'N/A'}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Award className="h-5 w-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">WASSCE Aggregate</p>
+                    <p className="text-gray-900">{application.educationRecord?.wassceAggregate || 'N/A'}</p>
+                  </div>
+                </div>
+              </div>
               <div>
-                <p className="text-sm font-medium text-gray-500">Subjects</p>
-                <div className="mt-2 grid grid-cols-2 gap-1">
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Subjects</p>
+                <div className="grid grid-cols-2 gap-1.5">
                   {application.educationRecord?.subjects?.map((subject, idx) => (
-                    <div key={idx} className="flex justify-between rounded bg-gray-50 px-3 py-1 text-sm">
+                    <div key={idx} className="flex justify-between items-center rounded-lg bg-gray-50 px-3 py-1.5 text-sm border border-gray-100 hover:bg-gray-100 transition-colors">
                       <span className="text-gray-600">{subject.name}</span>
-                      <span className="font-medium text-gray-900">{subject.grade || 'N/A'}</span>
+                      <span className="font-semibold text-gray-900">{subject.grade || 'N/A'}</span>
                     </div>
                   ))}
                 </div>
@@ -667,47 +763,56 @@ const ApplicationDetail = () => {
             </CardContent>
           </Card>
 
-          {/* Status Timeline */}
-          <Card className="lg:col-span-2">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Clock className="h-5 w-5 text-gray-500" />
+          {/* Status Timeline - Full Width */}
+          <Card className="lg:col-span-2 shadow-sm hover:shadow-md transition-shadow">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-gray-700">
+                <div className="p-2 bg-indigo-100 rounded-lg">
+                  <History className="h-5 w-5 text-indigo-600" />
+                </div>
                 Status Timeline
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="relative space-y-6">
+              <div className="relative space-y-0">
                 {application.statusHistory?.map((history, idx) => {
                   const oldMeta = STATUS_META[history.oldStatus || 'DRAFT'];
                   const newMeta = STATUS_META[history.newStatus];
                   const NewIcon = newMeta?.icon || Clock;
 
                   return (
-                    <div key={history.id} className="relative flex gap-4">
+                    <div key={history.id} className="relative flex gap-4 pb-6 last:pb-0">
+                      {/* Timeline line */}
                       {idx < application.statusHistory!.length - 1 && (
-                        <div className="absolute left-5 top-7 h-full w-0.5 bg-gray-200" />
+                        <div className="absolute left-5 top-10 h-full w-0.5 bg-gradient-to-b from-gray-300 to-gray-200" />
                       )}
-                      <div className={`relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${newMeta?.bg || 'bg-blue-100'}`}>
+                      {/* Dot with icon */}
+                      <div className={`relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${newMeta?.bg || 'bg-blue-100'} border-2 ${newMeta?.border || 'border-blue-200'} shadow-sm`}>
                         <NewIcon className={`h-5 w-5 ${newMeta?.color || 'text-blue-600'}`} />
                       </div>
-                      <div className="flex-1">
+                      {/* Content */}
+                      <div className="flex-1 pt-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className={`font-medium ${newMeta?.color || 'text-gray-900'}`}>
+                          <span className={`font-semibold ${newMeta?.color || 'text-gray-900'}`}>
                             {newMeta?.label || history.newStatus}
                           </span>
                           {history.oldStatus && (
                             <span className="text-sm text-gray-400">
-                              from {oldMeta?.label || history.oldStatus}
+                              from <span className="font-medium">{oldMeta?.label || history.oldStatus}</span>
                             </span>
                           )}
-                          <span className="text-sm text-gray-400">
+                          <span className="text-xs text-gray-400 font-mono ml-auto">
                             {new Date(history.createdAt).toLocaleString()}
                           </span>
                         </div>
                         {history.note && (
-                          <p className="text-sm text-gray-600">{history.note}</p>
+                          <p className="text-sm text-gray-600 mt-0.5 bg-gray-50 p-1.5 rounded border border-gray-100">
+                            {history.note}
+                          </p>
                         )}
-                        <p className="text-xs text-gray-400">By: {history.changedBy}</p>
+                        <p className="text-xs text-gray-400 mt-0.5">
+                          By: <span className="font-medium">{history.changedBy}</span>
+                        </p>
                       </div>
                     </div>
                   );
@@ -722,31 +827,47 @@ const ApplicationDetail = () => {
       <Dialog open={statusDialogOpen} onOpenChange={setStatusDialogOpen}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
-            <DialogTitle>Update Application Status</DialogTitle>
+            <DialogTitle className="flex items-center gap-2">
+              <Clock className="h-5 w-5 text-blue-600" />
+              Update Application Status
+            </DialogTitle>
             <DialogDescription>
-              Change the status of {application.firstName} {application.lastName}'s application.
+              Change the status of <span className="font-semibold">{application.firstName} {application.lastName}</span>'s application.
             </DialogDescription>
           </DialogHeader>
           
           <div className="space-y-4 py-4">
-            <div className="space-y-2">
-              <Label>Current Status</Label>
+            <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg border border-gray-100">
+              <span className="text-sm font-medium text-gray-500">Current Status</span>
               <StatusBadge status={application.status} />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="status">New Status</Label>
+              <Label htmlFor="status" className="text-sm font-medium text-gray-700">New Status</Label>
               <Select 
                 value={selectedStatus || undefined} 
                 onValueChange={(value) => setSelectedStatus(value || '')}
               >
-                <SelectTrigger>
+                <SelectTrigger className="border-gray-200 focus:ring-blue-500">
                   <SelectValue placeholder="Select new status..." />
                 </SelectTrigger>
                 <SelectContent>
                   {STATUS_OPTIONS.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
-                      {option.label}
+                      <div className="flex items-center gap-2">
+                        <div className={`w-2 h-2 rounded-full ${
+                          option.value === 'DRAFT' ? 'bg-gray-400' :
+                          option.value === 'SUBMITTED' ? 'bg-blue-500' :
+                          option.value === 'UNDER_REVIEW' ? 'bg-indigo-500' :
+                          option.value === 'NEEDS_INFO' ? 'bg-amber-500' :
+                          option.value === 'OFFERED' ? 'bg-green-500' :
+                          option.value === 'REJECTED' ? 'bg-red-500' :
+                          option.value === 'WAITLISTED' ? 'bg-purple-500' :
+                          option.value === 'ENROLLED' ? 'bg-emerald-500' :
+                          'bg-gray-400'
+                        }`} />
+                        {option.label}
+                      </div>
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -754,13 +875,14 @@ const ApplicationDetail = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="note">Note (Optional)</Label>
+              <Label htmlFor="note" className="text-sm font-medium text-gray-700">Note (Optional)</Label>
               <Textarea
                 id="note"
                 placeholder="Add a note about this status change..."
                 value={statusNote}
                 onChange={(e) => setStatusNote(e.target.value)}
                 rows={3}
+                className="border-gray-200 focus:ring-blue-500 resize-none"
               />
             </div>
           </div>
@@ -770,13 +892,14 @@ const ApplicationDetail = () => {
               variant="outline"
               onClick={() => setStatusDialogOpen(false)}
               disabled={isStatusUpdating}
+              className="border-gray-200"
             >
               Cancel
             </Button>
             <Button
               onClick={handleUpdateStatus}
               disabled={!selectedStatus || isStatusUpdating}
-              className="bg-blue-600 hover:bg-blue-700"
+              className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow transition-all"
             >
               {isStatusUpdating ? (
                 <>
