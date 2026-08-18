@@ -33,8 +33,16 @@ api.interceptors.response.use(
   },
   (error: AxiosError) => {
     if (error.response?.status === 401) {
+      console.error('[api] 401 response interceptor triggered', {
+        url: error.config?.url,
+        method: error.config?.method,
+        status: error.response?.status,
+        data: error.response?.data,
+      });
       localStorage.removeItem('token');
       localStorage.removeItem('user');
+      // preserve existing behavior but log the redirect
+      console.warn('[api] Clearing auth and redirecting to /admin-login');
       window.location.href = '/admin-login';
     }
     

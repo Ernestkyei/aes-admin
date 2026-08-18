@@ -50,8 +50,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import authService from '@/services/authService';
-import type { User as AuthUser } from '@/types/auth';
+// ⚠️ REMOVE: import authService from '@/services/authService';
+// ⚠️ REMOVE: import type { User as AuthUser } from '@/types/auth';
 
 // ============================================================
 // TYPES
@@ -74,6 +74,15 @@ interface NewApplicant {
   nationality: string;
   address: string;
 }
+
+// ✅ Mock User for display
+const MOCK_USER = {
+  id: '1',
+  firstName: 'Admin',
+  lastName: 'User',
+  email: 'admin@example.com',
+  role: 'ADMIN'
+};
 
 // ============================================================
 // MOCK DATA
@@ -163,7 +172,8 @@ function StatusBadge({ status }: StatusBadgeProps) {
 
 const Applicant = () => {
   const navigate = useNavigate();
-  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  // ✅ Set mock user directly
+  const [authUser] = useState(MOCK_USER);
   const [loading, setLoading] = useState(true);
   const [applications, setApplications] = useState<Application[]>(APPLICANT_APPLICATIONS);
   
@@ -186,18 +196,13 @@ const Applicant = () => {
   const [itemsPerPage, setItemsPerPage] = useState(5);
   const [searchTerm, setSearchTerm] = useState('');
 
+  // ✅ SIMPLIFIED - No auth check, just load the page
   useEffect(() => {
-    if (!authService.isAuthenticated()) {
-      navigate('/login');
-      return;
-    }
-
-    const currentUser = authService.getCurrentUser();
-    if (currentUser) {
-      setAuthUser(currentUser);
-    }
-    setLoading(false);
-  }, [navigate]);
+    // Simulate loading
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  }, []);
 
   // Filter applications based on search
   const filteredApplications = applications.filter(app =>
@@ -382,7 +387,7 @@ const Applicant = () => {
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">
-            Welcome back, {authUser?.firstName || 'Applicant'}
+            Welcome back, {authUser?.firstName || 'Admin'}
           </h2>
           <p className="mt-1 text-sm text-gray-500">
             Here's where things stand with your applications for the 2026/2027 cycle.
@@ -609,7 +614,7 @@ const Applicant = () => {
         </CardContent>
       </Card>
 
-      {/* Add Applicant Modal - Solid Background, No Transparency */}
+      {/* Add Applicant Modal */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-white border border-gray-200 shadow-2xl">
           <DialogHeader className="bg-white">

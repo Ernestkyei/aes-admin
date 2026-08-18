@@ -5,6 +5,7 @@ import Login from "@/pages/auth/Login";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import Dashboard from "@/pages/admin/Dashboard";
 import Applicant from "@/pages/admin/applicants";
+import ApplicationDetail from "@/pages/admin/applicants/ApplicationDetail";
 import Payments from "@/pages/admin/Payments";
 import Reports from "@/pages/admin/Reports";
 import Applications from "./pages/admin/Applications";
@@ -31,6 +32,7 @@ function App() {
             <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="applicants" element={<Applicant />} />
+            <Route path="applicants/:id" element={<ApplicationDetail />} />
             <Route path="applications" element={<Applications />} />
             <Route path="payments" element={<Payments />} />
             <Route path="reports" element={<Reports />} />
