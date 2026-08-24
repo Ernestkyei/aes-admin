@@ -1,12 +1,10 @@
 // src/pages/admin/applicants/ApplicationDetail.tsx
-
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, XCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import toast from 'react-hot-toast';
-
 import { StatusBadge } from './components/StatusBadge';
 import { PersonalInformationCard } from './components/PersonalInformationCard';
 import { ContactInformationCard } from './components/ContactInformationCard';
