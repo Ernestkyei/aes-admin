@@ -287,7 +287,7 @@ const ApplicationDetail = () => {
     <div className="space-y-6 pb-8">
       <Card className="border-0 shadow-sm bg-gradient-to-r from-blue-50 to-indigo-50">
         <CardContent className="p-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">  
             <div className="flex items-center gap-4">
               <Button
                 variant="ghost"
