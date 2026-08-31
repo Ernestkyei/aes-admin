@@ -11,6 +11,7 @@ import Reports from "@/pages/admin/Reports";
 import Settings from "@/pages/admin/Settings";
 import Notifications from "@/pages/admin/Notifications";
 import Help from "@/pages/admin/Help";
+import AuditLog from "./pages/admin/AuditLog/AuditLog";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />          
+          
           {/* Admin routes with sidebar layout */}
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="/admin/dashboard" replace />} />
@@ -33,6 +35,7 @@ function App() {
             <Route path="applicants" element={<Applicant />} />
             <Route path="applicants/:id" element={<ApplicationDetail />} />
             <Route path="payments" element={<Payments />} />
+            <Route path="audit-log" element={<AuditLog />} /> 
             <Route path="reports" element={<Reports />} />
             <Route path="settings" element={<Settings />} />
             <Route path="notifications" element={<Notifications />} />

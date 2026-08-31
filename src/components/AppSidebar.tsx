@@ -23,6 +23,7 @@ import {
   BarChart3,
   Bell,
   HelpCircle,
+  FileText,        // NEW: For Audit Log
   type LucideIcon,
 } from "lucide-react";
 import authService from '@/services/authService';
@@ -48,6 +49,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { title: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
   { title: 'Applicants', href: '/admin/applicants', icon: Users },
   { title: 'Payments', href: '/admin/payments', icon: CreditCard },
+  { title: 'Audit Log', href: '/admin/audit-log', icon: FileText }, // NEW
   { title: 'Reports', href: '/admin/reports', icon: BarChart3 },
   { title: 'Notifications', href: '/admin/notifications', icon: Bell },
   { title: 'Settings', href: '/admin/settings', icon: Settings },
