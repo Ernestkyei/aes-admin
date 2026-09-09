@@ -48,12 +48,13 @@ const APP_SUBTITLE = 'Admin Panel';
 const NAV_ITEMS: readonly NavItem[] = [
   { title: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
   { title: 'Applicants', href: '/admin/applicants', icon: Users },
-  { title: 'Payments', href: '/admin/payments', icon: CreditCard },
-  { title: 'Audit Log', href: '/admin/audit-log', icon: FileText }, // NEW
+  { title: 'Payments', href: '/admin/payments', icon: CreditCard },  // NEW
   { title: 'Reports', href: '/admin/reports', icon: BarChart3 },
   { title: 'Notifications', href: '/admin/notifications', icon: Bell },
+  { title: 'Audit Log', href: '/admin/audit-log', icon: FileText }, 
   { title: 'Settings', href: '/admin/settings', icon: Settings },
   { title: 'Help', href: '/admin/help', icon: HelpCircle },
+  
 ] as const;
 
 // ============================================================================
