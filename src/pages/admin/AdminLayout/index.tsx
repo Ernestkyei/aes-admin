@@ -9,8 +9,7 @@ const AdminLayout: React.FC = () => {
       className="min-h-screen bg-gray-50"
       style={{ "--sidebar-width": "280px" } as React.CSSProperties}
     >
-      <AppSidebar />
-      
+      <AppSidebar />      
       {/* Main Content */}
       <div className="flex flex-1 flex-col min-h-screen">
         {/* Header */}
